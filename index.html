@@ -1,130 +1,126 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Snake Game</title>
+<title>Tic Tac Toe Game</title>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #101820, #203a43);
-            color: white;
-            text-align: center;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .container {
-            width: 350px;
-            margin: 50px auto;
-            padding: 25px;
-            background: #1b2838;
-            border-radius: 20px;
-            box-shadow: 0 0 20px #00ff88;
-        }
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color: white;
+    text-align: center;
+}
 
-        h1 {
-            color: #00ff88;
-            font-size: 32px;
-        }
+.container {
+    width: 350px;
+    margin: 60px auto;
+    padding: 25px;
+    background: #1e2b45;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00e5ff;
+}
 
-        .score {
-            display: flex;
-            justify-content: space-around;
-            margin: 20px 0;
-            font-size: 18px;
-        }
+h1 {
+    color: #00e5ff;
+    font-size: 30px;
+}
 
-        .game-board {
-            width: 300px;
-            height: 300px;
-            margin: auto;
-            background-color: #050505;
-            border: 3px solid #00ff88;
-            border-radius: 8px;
-            position: relative;
-        }
+.subtitle {
+    color: #ccc;
+}
 
-        .snake {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: #00ff88;
-            top: 100px;
-            left: 100px;
-            border-radius: 4px;
-            box-shadow: 0 0 8px #00ff88;
-        }
+.score {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0;
+    font-size: 18px;
+}
 
-        .food {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background: red;
-            top: 160px;
-            left: 180px;
-            border-radius: 50%;
-        }
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
 
-        button {
-            padding: 12px 20px;
-            margin: 10px 5px;
-            border: none;
-            border-radius: 8px;
-            background: #00cc77;
-            color: black;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.cell {
+    height: 90px;
+    background: #344563;
+    border: 2px solid #00e5ff;
+    border-radius: 12px;
+    font-size: 40px;
+    font-weight: bold;
+    color: #00e5ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        button:hover {
-            background: #00ff88;
-        }
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #00e5ff;
+    color: #141e30;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
 
-        .instructions {
-            margin-top: 20px;
-            color: #cccccc;
-            font-size: 14px;
-        }
+button:hover {
+    background: #00ffae;
+}
 
-    </style>
+footer {
+    margin-top: 20px;
+    color: #aaa;
+}
+</style>
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>🐍 Snake Game</h1>
+    <h1>⭕ Tic Tac Toe ❌</h1>
 
-        <div class="score">
-            <span>Score: 0</span>
-            <span>Best: 0</span>
-        </div>
+    <p class="subtitle">Welcome to the Game!</p>
 
-        <div class="game-board">
-            <div class="snake"></div>
-            <div class="food"></div>
-        </div>
-
-        <br>
-
-        <button>Start Game</button>
-        <button>Pause</button>
-        <button>Restart</button>
-
-        <div class="instructions">
-            <h3>How to Play</h3>
-            <p>⬆️ Move Up</p>
-            <p>⬇️ Move Down</p>
-            <p>⬅️ Move Left</p>
-            <p>➡️ Move Right</p>
-            <p>Collect food and increase your score!</p>
-        </div>
-
+    <div class="score">
+        <span>Player X: 0</span>
+        <span>Player O: 0</span>
     </div>
+
+    <div class="board">
+        <div class="cell">X</div>
+        <div class="cell">O</div>
+        <div class="cell"></div>
+
+        <div class="cell"></div>
+        <div class="cell">X</div>
+        <div class="cell"></div>
+
+        <div class="cell">O</div>
+        <div class="cell"></div>
+        <div class="cell">X</div>
+    </div>
+
+    <button onclick="location.reload()">
+        New Game
+    </button>
+
+    <footer>
+        <p>Designed using HTML & CSS</p>
+        <p>Enjoy Playing! 🎮</p>
+    </footer>
+
+</div>
 
 </body>
 </html>
