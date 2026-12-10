@@ -1,525 +1,305 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Management System</title>
+    <title>Student Management System</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 0;
+            padding: 20px;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3f4fb;
-    color: #333;
-}
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #ccc;
+        }
 
-/* Header */
-header {
-    background: linear-gradient(135deg,#5145cd,#9575e8);
-    color: white;
-    padding: 25px;
-    text-align: center;
-}
+        h1 {
+            text-align: center;
+            color: #5145cd;
+        }
 
-header h1 {
-    margin-bottom: 8px;
-}
+        .form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
 
-/* Navigation */
-nav {
-    background: white;
-    padding: 15px;
-    text-align: center;
-    box-shadow: 0 3px 10px #ddd;
-}
+        input, select {
+            flex: 1;
+            min-width: 130px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
 
-nav a {
-    text-decoration: none;
-    color: #5145cd;
-    font-weight: bold;
-    margin: 12px;
-}
+        button {
+            padding: 12px 18px;
+            background: #6556d9;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
 
-/* Main */
-.container {
-    max-width: 1100px;
-    margin: 30px auto;
-    padding: 15px;
-}
+        button:hover {
+            background: #4334b5;
+        }
 
-/* Dashboard */
-.dashboard {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-    gap: 20px;
-    margin-bottom: 30px;
-}
+        .search {
+            width: 95%;
+            margin-bottom: 15px;
+        }
 
-.card {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 4px 12px #ddd;
-    border-bottom: 4px solid #7658d6;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
 
-.card h2 {
-    color: #7658d6;
-    font-size: 30px;
-    margin-top: 10px;
-}
+        th {
+            background: #6556d9;
+            color: white;
+        }
 
-/* Student Form */
-.section {
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 12px #ddd;
-}
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
 
-.section h2 {
-    color: #5145cd;
-    margin-bottom: 20px;
-}
+        .delete {
+            background: #e74c3c;
+        }
 
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 15px;
-}
+        .edit {
+            background: #159b70;
+        }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 14px;
-}
+        .total {
+            background: #e9e7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #5145cd;
+            font-weight: bold;
+        }
 
-input:focus, select:focus {
-    outline: 2px solid #9575e8;
-}
+        @media(max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
 
-button {
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    background: #6556d9;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
-}
+            table {
+                font-size: 12px;
+            }
 
-button:hover {
-    background: #493ab9;
-}
-
-.cancel {
-    background: #777;
-}
-
-/* Table */
-.search {
-    margin-bottom: 15px;
-}
-
-.table-container {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
-
-th {
-    background: #6556d9;
-    color: white;
-    padding: 14px;
-    text-align: left;
-}
-
-td {
-    padding: 13px;
-    border-bottom: 1px solid #eee;
-}
-
-tr:hover {
-    background: #f5f3ff;
-}
-
-.edit {
-    background: #159b70;
-    padding: 8px 12px;
-    margin: 2px;
-}
-
-.delete {
-    background: #e74c3c;
-    padding: 8px 12px;
-    margin: 2px;
-}
-
-footer {
-    text-align: center;
-    background: #5145cd;
-    color: white;
-    padding: 20px;
-    margin-top: 30px;
-}
-
-@media(max-width:600px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 7px;
-    }
-}
-</style>
+            th, td {
+                padding: 7px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <h1>🎓 Student Management System</h1>
-    <p>Manage Student Records Easily</p>
-</header>
-
-<nav>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#addStudent">Add Student</a>
-    <a href="#records">Student Records</a>
-</nav>
-
 <div class="container">
 
-    <!-- Dashboard -->
-    <section class="dashboard" id="dashboard">
+    <h1>🎓 Student Management System</h1>
 
-        <div class="card">
-            <p>Total Students</p>
-            <h2 id="total">0</h2>
-        </div>
+    <div class="total">
+        Total Students: <span id="total">0</span>
+    </div>
 
-        <div class="card">
-            <p>Male Students</p>
-            <h2 id="male">0</h2>
-        </div>
+    <h3>Add Student Details</h3>
 
-        <div class="card">
-            <p>Female Students</p>
-            <h2 id="female">0</h2>
-        </div>
+    <form class="form" id="studentForm">
 
-        <div class="card">
-            <p>Departments</p>
-            <h2 id="departments">0</h2>
-        </div>
+        <input type="hidden" id="editId">
 
-    </section>
+        <input type="text" id="name"
+        placeholder="Student Name" required>
 
-    <!-- Add Student Form -->
-    <section class="section" id="addStudent">
+        <input type="text" id="roll"
+        placeholder="Roll Number" required>
 
-        <h2>➕ Add Student Details</h2>
+        <input type="email" id="email"
+        placeholder="Email Address" required>
 
-        <form id="studentForm">
+        <select id="course" required>
+            <option value="">Select Course</option>
+            <option>BCA</option>
+            <option>BSc</option>
+            <option>BCom</option>
+            <option>BA</option>
+            <option>BTech</option>
+        </select>
 
-            <input type="hidden" id="editId">
+        <button type="submit" id="submitBtn">
+            Add Student
+        </button>
 
-            <div class="form-grid">
+    </form>
 
-                <input type="text" id="roll"
-                placeholder="Roll Number" required>
+    <h3>Student Records</h3>
 
-                <input type="text" id="name"
-                placeholder="Student Name" required>
+    <input type="text" class="search"
+    id="search"
+    placeholder="Search student..."
+    oninput="displayStudents()">
 
-                <input type="email" id="email"
-                placeholder="Email Address" required>
+    <div style="overflow-x:auto">
 
-                <input type="tel" id="phone"
-                placeholder="Phone Number" required>
+        <table>
 
-                <select id="department" required>
-                    <option value="">Select Department</option>
-                    <option>Computer Science</option>
-                    <option>Information Technology</option>
-                    <option>Mechanical</option>
-                    <option>Electrical</option>
-                    <option>Civil</option>
-                </select>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
 
-                <select id="gender" required>
-                    <option value="">Select Gender</option>
-                    <option>Male</option>
-                    <option>Female</option>
-                    <option>Other</option>
-                </select>
+            <tbody id="studentList"></tbody>
 
-            </div>
+        </table>
 
-            <button type="submit" id="submitBtn">
-                Add Student
-            </button>
-
-            <button type="button" class="cancel"
-            onclick="resetForm()">
-                Clear
-            </button>
-
-        </form>
-
-    </section>
-
-    <!-- Student Records -->
-    <section class="section" id="records">
-
-        <h2>📋 Student Records</h2>
-
-        <input class="search" type="text"
-        id="search"
-        placeholder="🔍 Search student by name or roll number..."
-        oninput="displayStudents()">
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Roll No</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Department</th>
-                        <th>Gender</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="studentList"></tbody>
-
-            </table>
-
-        </div>
-
-    </section>
+    </div>
 
 </div>
 
-<footer>
-    <p>© 2026 Student Management System</p>
-    <p>Developed using HTML, CSS and JavaScript</p>
-</footer>
-
 <script>
 
-// Load saved student records
-let students = [];
+    let students = [];
 
-try {
-    students = JSON.parse(
-        localStorage.getItem("studentRecords")
-    ) || [];
-} catch(error) {
-    students = [];
-}
+    function displayStudents() {
 
-// Save student records
-function saveData() {
-    localStorage.setItem(
-        "studentRecords",
-        JSON.stringify(students)
-    );
-}
+        let list = document.getElementById("studentList");
 
-// Add or update student
-document.getElementById("studentForm")
-.addEventListener("submit", function(e) {
+        let search = document.getElementById("search")
+            .value.toLowerCase();
 
-    e.preventDefault();
+        list.innerHTML = "";
 
-    const id = document.getElementById("editId").value;
+        let filtered = students.filter(s =>
+            s.name.toLowerCase().includes(search) ||
+            s.roll.toLowerCase().includes(search)
+        );
 
-    const student = {
-        id: id || String(Date.now()) + Math.random(),
-        roll: document.getElementById("roll").value.trim(),
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        department: document.getElementById("department").value,
-        gender: document.getElementById("gender").value
-    };
+        filtered.forEach(s => {
 
-    const duplicate = students.some(s =>
-        s.roll.toLowerCase() === student.roll.toLowerCase()
-        && s.id !== id
-    );
+            let row = document.createElement("tr");
 
-    if(duplicate) {
-        alert("Roll number already exists!");
-        return;
-    }
+            [s.name, s.roll, s.email, s.course]
+                .forEach(value => {
+                    let td = document.createElement("td");
+                    td.textContent = value;
+                    row.appendChild(td);
+                });
 
-    if(id) {
-        const index = students.findIndex(s => s.id === id);
+            let action = document.createElement("td");
 
-        if(index !== -1) {
-            students[index] = student;
-        }
-    } else {
-        students.push(student);
-    }
+            let edit = document.createElement("button");
+            edit.textContent = "Edit";
+            edit.className = "edit";
+            edit.onclick = () => editStudent(s.id);
 
-    saveData();
-    displayStudents();
-    resetForm();
+            let del = document.createElement("button");
+            del.textContent = "Delete";
+            del.className = "delete";
+            del.onclick = () => deleteStudent(s.id);
 
-});
+            action.append(edit, del);
+            row.appendChild(action);
 
-// Display students
-function displayStudents() {
+            list.appendChild(row);
 
-    const list = document.getElementById("studentList");
-
-    const search = document.getElementById("search")
-    .value.toLowerCase();
-
-    list.innerHTML = "";
-
-    const filtered = students.filter(s =>
-        s.name.toLowerCase().includes(search) ||
-        s.roll.toLowerCase().includes(search)
-    );
-
-    if(filtered.length === 0) {
-        list.innerHTML =
-        '<tr><td colspan="7" style="text-align:center;padding:25px;">No student records found</td></tr>';
-    }
-
-    filtered.forEach(s => {
-
-        const row = document.createElement("tr");
-
-        [
-            s.roll, s.name, s.email,
-            s.phone, s.department, s.gender
-        ].forEach(value => {
-            const td = document.createElement("td");
-            td.textContent = value;
-            row.appendChild(td);
         });
 
-        const action = document.createElement("td");
+        if(filtered.length === 0) {
+            list.innerHTML =
+                '<tr><td colspan="5">No students found</td></tr>';
+        }
 
-        const editBtn = document.createElement("button");
-        editBtn.className = "edit";
-        editBtn.textContent = "Edit";
-        editBtn.onclick = () => editStudent(s.id);
+        document.getElementById("total").textContent =
+            students.length;
+    }
 
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "delete";
-        deleteBtn.textContent = "Delete";
-        deleteBtn.onclick = () => deleteStudent(s.id);
+    document.getElementById("studentForm")
+    .addEventListener("submit", function(e) {
 
-        action.append(editBtn, deleteBtn);
-        row.appendChild(action);
+        e.preventDefault();
 
-        list.appendChild(row);
+        let id = document.getElementById("editId").value;
 
-    });
+        let student = {
+            id: id || String(Date.now()),
+            name: document.getElementById("name").value.trim(),
+            roll: document.getElementById("roll").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            course: document.getElementById("course").value
+        };
 
-    updateDashboard();
+        let duplicate = students.some(s =>
+            s.roll.toLowerCase() === student.roll.toLowerCase()
+            && s.id !== id
+        );
 
-}
+        if(duplicate) {
+            alert("Roll number already exists!");
+            return;
+        }
 
-// Update dashboard
-function updateDashboard() {
+        if(id) {
+            let index = students.findIndex(s => s.id === id);
+            if(index !== -1) students[index] = student;
+        } else {
+            students.push(student);
+        }
 
-    document.getElementById("total").textContent =
-    students.length;
-
-    document.getElementById("male").textContent =
-    students.filter(s => s.gender === "Male").length;
-
-    document.getElementById("female").textContent =
-    students.filter(s => s.gender === "Female").length;
-
-    document.getElementById("departments").textContent =
-    new Set(students.map(s => s.department)).size;
-
-}
-
-// Edit student
-function editStudent(id) {
-
-    const s = students.find(student => student.id === id);
-
-    if(!s) return;
-
-    document.getElementById("editId").value = s.id;
-    document.getElementById("roll").value = s.roll;
-    document.getElementById("name").value = s.name;
-    document.getElementById("email").value = s.email;
-    document.getElementById("phone").value = s.phone;
-    document.getElementById("department").value = s.department;
-    document.getElementById("gender").value = s.gender;
-
-    document.getElementById("submitBtn").textContent =
-    "Update Student";
-
-    document.getElementById("addStudent").scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
-
-// Delete student
-function deleteStudent(id) {
-
-    if(confirm("Do you want to delete this student?")) {
-
-        students = students.filter(s => s.id !== id);
-
-        saveData();
         displayStudents();
+        this.reset();
+
+        document.getElementById("editId").value = "";
+        document.getElementById("submitBtn").textContent =
+            "Add Student";
+
+    });
+
+    function editStudent(id) {
+
+        let s = students.find(student => student.id === id);
+
+        document.getElementById("editId").value = s.id;
+        document.getElementById("name").value = s.name;
+        document.getElementById("roll").value = s.roll;
+        document.getElementById("email").value = s.email;
+        document.getElementById("course").value = s.course;
+
+        document.getElementById("submitBtn").textContent =
+            "Update Student";
 
     }
 
-}
+    function deleteStudent(id) {
 
-// Reset form
-function resetForm() {
+        if(confirm("Delete this student?")) {
+            students = students.filter(s => s.id !== id);
+            displayStudents();
+        }
 
-    document.getElementById("studentForm").reset();
+    }
 
-    document.getElementById("editId").value = "";
-
-    document.getElementById("submitBtn").textContent =
-    "Add Student";
-
-}
-
-// Initialize
-displayStudents();
+    displayStudents();
 
 </script>
 
