@@ -1,16 +1,29 @@
 
 # 🫧 Bubble Shooter Game
 
-## 📌 Project Title
-**Bubble Shooter Game – Mini Project**
+<p align="center">
+  <img src="images/banner.png" alt="Bubble Shooter Banner" width="800">
+</p>
 
-## 1. Introduction
+<h2 align="center">🎮 Bubble Shooter – Mini Project</h2>
+
+<p align="center">
+  A colorful and interactive bubble shooting game built using HTML, CSS and JavaScript.
+</p>
+
+---
+
+## 📸 Game Screenshot
+
+<p align="center">
+  <img src="images/game-screenshot.png" alt="Bubble Shooter Game Screenshot" width="700">
+</p>
+
+## 📌 Introduction
 
 Bubble Shooter is an interactive browser-based arcade game. The player shoots colored bubbles to match three or more bubbles of the same color and clear them from the game board.
 
-This project is developed using HTML, CSS and JavaScript with a modern and colorful user interface.
-
-## 2. Objectives
+## 🎯 Objectives
 
 - Develop an interactive browser game.
 - Understand HTML, CSS and JavaScript.
@@ -18,7 +31,13 @@ This project is developed using HTML, CSS and JavaScript with a modern and color
 - Understand collision detection.
 - Practice JavaScript functions and arrays.
 
-## 3. Technologies Used
+## 💻 Technologies Used
+
+<p>
+  <img src="https://img.shields.io/badge/HTML5-orange?style=for-the-badge&logo=html5&logoColor=white">
+  <img src="https://img.shields.io/badge/CSS3-blue?style=for-the-badge&logo=css3&logoColor=white">
+  <img src="https://img.shields.io/badge/JavaScript-yellow?style=for-the-badge&logo=javascript&logoColor=black">
+</p>
 
 - HTML5
 - CSS3
@@ -26,7 +45,7 @@ This project is developed using HTML, CSS and JavaScript with a modern and color
 - Canvas API
 - Local Storage
 
-## 4. Features
+## ✨ Features
 
 - Colorful bubble design.
 - Interactive shooting cannon.
@@ -38,13 +57,21 @@ This project is developed using HTML, CSS and JavaScript with a modern and color
 - Restart functionality.
 - Win and game-over conditions.
 
-## 5. Working Principle
+## 🕹️ How to Play
+
+1. Open the game in your browser.
+2. Move your mouse or finger to aim.
+3. Click or tap to shoot bubbles.
+4. Match three or more bubbles of the same color.
+5. Clear all bubbles to win!
+
+## ⚙️ Working Principle
 
 The player aims the shooting cannon and fires colored bubbles toward the game board. When three or more connected bubbles have the same color, they are removed.
 
 Bubbles that are no longer connected to the top are also removed. The player wins by clearing the board before running out of shots.
 
-## 6. Advantages
+## 🌟 Advantages
 
 - Easy to play.
 - Attractive user interface.
@@ -52,7 +79,7 @@ Bubbles that are no longer connected to the top are also removed. The player win
 - Runs in a web browser.
 - Helps develop logical thinking.
 
-## 7. Future Enhancements
+## 🚀 Future Enhancements
 
 - Add multiple difficulty levels.
 - Add background music.
@@ -60,40 +87,36 @@ Bubbles that are no longer connected to the top are also removed. The player win
 - Add player leaderboard.
 - Add different game stages.
 
-## 8. Conclusion
-
-The Bubble Shooter project demonstrates the use of HTML, CSS and JavaScript to create an interactive arcade game.
-
-It provides practical knowledge of game development, event handling, collision detection and dynamic webpage design.
-
-## 9. How to Run the Project
-
-1. Download or clone this repository.
-2. Open the project folder.
-3. Open `index.html` in Google Chrome or another web browser.
-4. Aim using your mouse or finger.
-5. Click or tap to shoot bubbles.
-6. Match three or more bubbles of the same color.
-
-## 10. Project Structure
+## 📂 Project Structure
 
 ```text
 Bubble-Shooter/
 │
 ├── index.html
-└── README.md
+├── README.md
+│
+└── images/
+    ├── banner.png
+    └── game-screenshot.png
 ```
 
-## 11. GitHub Repository
+## ▶️ How to Run
 
-Upload this project to GitHub to share your work.
+1. Download or clone this repository.
+2. Open the project folder.
+3. Open `index.html` in your browser.
+4. Start playing!
 
-**Project Name:** Bubble Shooter Game
+## 🏁 Conclusion
 
-**Category:** Web Development Mini Project
-
-**Developed Using:** HTML, CSS and JavaScript
+The Bubble Shooter project demonstrates the use of HTML, CSS and JavaScript to create an interactive arcade game. It provides practical knowledge of game development, event handling, collision detection and dynamic webpage design.
 
 ---
 
-⭐ If you like this project, give the repository a star!
+<p align="center">
+  <b>Developed as a Web Development Mini Project 🎓</b>
+</p>
+
+<p align="center">
+  ⭐ Thank you for visiting my project! ⭐
+</p>
