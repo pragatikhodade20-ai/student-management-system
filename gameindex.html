@@ -1,126 +1,374 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Tic Tac Toe Game</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Card Game</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: Arial;
-    background: linear-gradient(135deg,#141e30,#243b55);
-    color: white;
-    text-align: center;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-.container {
-    width: 350px;
-    margin: 60px auto;
-    padding: 25px;
-    background: #1e2b45;
-    border-radius: 20px;
-    box-shadow: 0 0 25px #00e5ff;
+.game-container {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
 }
 
 h1 {
-    color: #00e5ff;
-    font-size: 30px;
+    color: #673ab7;
+    font-size: 32px;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    color: #ccc;
+    color: #777;
+    margin-bottom: 25px;
 }
 
-.score {
+.stats {
     display: flex;
     justify-content: space-around;
-    margin: 25px 0;
-    font-size: 18px;
-}
-
-.board {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
+    margin-bottom: 25px;
 }
 
-.cell {
-    height: 90px;
-    background: #344563;
-    border: 2px solid #00e5ff;
+.stat-box {
+    background: #f0eaff;
+    padding: 12px;
     border-radius: 12px;
-    font-size: 40px;
-    font-weight: bold;
-    color: #00e5ff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    flex: 1;
 }
 
-button {
-    margin-top: 25px;
-    padding: 13px 25px;
+.stat-box h3 {
+    color: #673ab7;
+    font-size: 14px;
+}
+
+.stat-box p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    height: 90px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    color: white;
+    font-size: 34px;
     border: none;
-    border-radius: 10px;
-    background: #00e5ff;
-    color: #141e30;
+    cursor: pointer;
+    transition: transform 0.25s, background 0.25s;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+}
+
+.card:hover:not(:disabled) {
+    transform: scale(1.05);
+}
+
+.card.flipped {
+    background: #fff;
+    border: 3px solid #8e2de2;
+    transform: rotateY(180deg);
+}
+
+.card.matched {
+    background: #d4f8e8;
+    border: 3px solid #20bf6b;
+    cursor: default;
+}
+
+.card:disabled {
+    cursor: default;
+}
+
+#message {
+    margin-top: 20px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #673ab7;
+    min-height: 25px;
+}
+
+.restart-btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    color: white;
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
+    transition: 0.3s;
 }
 
-button:hover {
-    background: #00ffae;
+.restart-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 5px 15px #b39ddb;
 }
 
 footer {
     margin-top: 20px;
-    color: #aaa;
+    color: #888;
+    font-size: 13px;
+}
+
+@media(max-width: 400px) {
+    .game-container {
+        padding: 18px;
+    }
+
+    .card {
+        height: 70px;
+        font-size: 28px;
+    }
+
+    .game-board {
+        gap: 8px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="game-container">
 
-    <h1>⭕ Tic Tac Toe ❌</h1>
+    <h1>🧠 Memory Match</h1>
+    <p class="subtitle">Find all matching emoji pairs!</p>
 
-    <p class="subtitle">Welcome to the Game!</p>
+    <div class="stats">
 
-    <div class="score">
-        <span>Player X: 0</span>
-        <span>Player O: 0</span>
+        <div class="stat-box">
+            <h3>Moves</h3>
+            <p id="moves">0</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Matches</h3>
+            <p id="matches">0 / 8</p>
+        </div>
+
+        <div class="stat-box">
+            <h3>Time</h3>
+            <p id="timer">0s</p>
+        </div>
+
     </div>
 
-    <div class="board">
-        <div class="cell">X</div>
-        <div class="cell">O</div>
-        <div class="cell"></div>
+    <div class="game-board" id="gameBoard"></div>
 
-        <div class="cell"></div>
-        <div class="cell">X</div>
-        <div class="cell"></div>
-
-        <div class="cell">O</div>
-        <div class="cell"></div>
-        <div class="cell">X</div>
+    <div id="message">
+        Click a card to start playing!
     </div>
 
-    <button onclick="location.reload()">
-        New Game
+    <button class="restart-btn" onclick="startGame()">
+        🔄 Restart Game
     </button>
 
     <footer>
-        <p>Designed using HTML & CSS</p>
-        <p>Enjoy Playing! 🎮</p>
+        <p>✨ Memory Game | HTML CSS JavaScript ✨</p>
     </footer>
 
 </div>
+
+<script>
+
+const emojis = [
+    "🍎", "🍌", "🍇", "🍒",
+    "🍕", "🍔", "🍩", "🍓"
+];
+
+let cards = [];
+let flippedCards = [];
+let moves = 0;
+let matches = 0;
+let seconds = 0;
+let timerInterval = null;
+let lockBoard = false;
+let gameStarted = false;
+
+const board = document.getElementById("gameBoard");
+const movesDisplay = document.getElementById("moves");
+const matchesDisplay = document.getElementById("matches");
+const timerDisplay = document.getElementById("timer");
+const message = document.getElementById("message");
+
+function startGame() {
+
+    clearInterval(timerInterval);
+
+    cards = [...emojis, ...emojis];
+
+    // Shuffle cards
+    cards.sort(() => Math.random() - 0.5);
+
+    flippedCards = [];
+    moves = 0;
+    matches = 0;
+    seconds = 0;
+
+    lockBoard = false;
+    gameStarted = false;
+
+    movesDisplay.textContent = moves;
+    matchesDisplay.textContent = "0 / 8";
+    timerDisplay.textContent = "0s";
+
+    message.textContent = "Click a card to start playing!";
+
+    board.innerHTML = "";
+
+    cards.forEach((emoji, index) => {
+
+        const card = document.createElement("button");
+
+        card.className = "card";
+        card.textContent = "?";
+        card.dataset.emoji = emoji;
+        card.setAttribute("aria-label", "Hidden card " + (index + 1));
+
+        card.addEventListener("click", () => flipCard(card));
+
+        board.appendChild(card);
+
+    });
+
+}
+
+function startTimer() {
+
+    if (gameStarted) return;
+
+    gameStarted = true;
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        timerDisplay.textContent = seconds + "s";
+
+    }, 1000);
+
+}
+
+function flipCard(card) {
+
+    if (
+        lockBoard ||
+        card.classList.contains("flipped") ||
+        card.classList.contains("matched")
+    ) {
+        return;
+    }
+
+    startTimer();
+
+    card.textContent = card.dataset.emoji;
+    card.classList.add("flipped");
+
+    card.setAttribute("aria-label", card.dataset.emoji);
+
+    flippedCards.push(card);
+
+    if (flippedCards.length === 2) {
+
+        moves++;
+
+        movesDisplay.textContent = moves;
+
+        checkMatch();
+
+    }
+
+}
+
+function checkMatch() {
+
+    const firstCard = flippedCards[0];
+    const secondCard = flippedCards[1];
+
+    if (
+        firstCard.dataset.emoji ===
+        secondCard.dataset.emoji
+    ) {
+
+        firstCard.classList.add("matched");
+        secondCard.classList.add("matched");
+
+        firstCard.disabled = true;
+        secondCard.disabled = true;
+
+        matches++;
+
+        matchesDisplay.textContent = matches + " / 8";
+
+        flippedCards = [];
+
+        if (matches === 8) {
+
+            clearInterval(timerInterval);
+
+            message.textContent =
+                "🎉 Congratulations! You Won!";
+
+        }
+
+    } else {
+
+        lockBoard = true;
+
+        setTimeout(() => {
+
+            firstCard.textContent = "?";
+            secondCard.textContent = "?";
+
+            firstCard.classList.remove("flipped");
+            secondCard.classList.remove("flipped");
+
+            firstCard.setAttribute("aria-label", "Hidden card");
+            secondCard.setAttribute("aria-label", "Hidden card");
+
+            flippedCards = [];
+            lockBoard = false;
+
+        }, 800);
+
+    }
+
+}
+
+// Start game automatically
+startGame();
+
+</script>
 
 </body>
 </html>
