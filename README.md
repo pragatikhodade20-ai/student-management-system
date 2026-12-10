@@ -2,7 +2,8 @@
 # 🫧 Bubble Shooter Game
 
 <p align="center">
-  <img src="images/banner.png" alt="Bubble Shooter Banner" width="800">
+  <img src="<img width="440" height="620" alt="image" src="https://github.com/user-attachments/assets/eabc6651-902f-43e0-bfa9-f81350d933ca" />
+" alt="Bubble Shooter Banner" width="800">
 </p>
 
 <h2 align="center">🎮 Bubble Shooter – Mini Project</h2>
