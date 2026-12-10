@@ -1,5 +1,6 @@
 
 # 🫧 Bubble Shooter Game
+<img width="440" height="620" alt="image" src="https://github.com/user-attachments/assets/78e850fc-dab0-4ae8-90c0-fba3f95b7936" />
 
 <p align="center">
   <img src="<img width="440" height="620" alt="image" src="https://github.com/user-attachments/assets/eabc6651-902f-43e0-bfa9-f81350d933ca" />
