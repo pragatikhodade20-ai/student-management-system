@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Shooter Game</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.96);
+    padding: 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+h1 {
+    color: #764ba2;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.stat {
+    flex: 1;
+    background: #f0eaff;
+    padding: 12px 5px;
+    border-radius: 12px;
+}
+
+.stat h3 {
+    color: #764ba2;
+    font-size: 13px;
+}
+
+.stat p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 5px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    margin: auto;
+    background: linear-gradient(180deg, #e8f1ff, #f8eaff);
+    border: 3px solid #a78bfa;
+    border-radius: 15px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+#message {
+    margin: 15px 0;
+    min-height: 24px;
+    color: #764ba2;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #8e2de2, #4a00e0);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 5px 15px #b39ddb;
+}
+
+.instructions {
+    margin-top: 18px;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+@media(max-width: 400px) {
+    .game-container {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="game-container">
+
+    <h1>🫧 Bubble Shooter</h1>
+    <p class="subtitle">Aim, Shoot and Match the Bubbles!</p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>Score</h3>
+            <p id="score">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Shots Left</h3>
+            <p id="shots">30</p>
+        </div>
+
+        <div class="stat">
+            <h3>Best Score</h3>
+            <p id="best">0</p>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"
+            width="440"
+            height="620">
+    </canvas>
+
+    <div id="message">
+        Aim with your mouse and click to shoot!
+    </div>
+
+    <button onclick="startGame()">
+        🔄 Restart Game
+    </button>
+
+    <div class="instructions">
+        <p>🎯 Move your mouse or finger to aim.</p>
+        <p>🫧 Click or tap to shoot bubbles.</p>
+        <p>🎨 Match 3 or more bubbles of the same color.</p>
+        <p>🏆 Clear all bubbles to win!</p>
+    </div>
+
+</div>
+
+<script>
+
+// ===============================
+// GAME SETTINGS
+// ===============================
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+const scoreDisplay = document.getElementById("score");
+const shotsDisplay = document.getElementById("shots");
+const bestDisplay = document.getElementById("best");
+const message = document.getElementById("message");
+
+const ROWS = 12;
+const COLS = 10;
+
+const RADIUS = 18;
+const STEP_X = 40;
+const STEP_Y = 35;
+
+const COLORS = [
+    "#ff5252",
+    "#448aff",
+    "#ffca28",
+    "#ab47bc",
+    "#26c6da"
+];
+
+const SHOOTER_X = 220;
+const SHOOTER_Y = 575;
+
+let grid = [];
+let shooter = null;
+let nextColor = null;
+
+let score = 0;
+let shots = 30;
+let best = Number(localStorage.getItem("bubbleBest")) || 0;
+
+let aimAngle = -Math.PI / 2;
+let movingBubble = null;
+
+let gameOver = false;
+let won = false;
+
+bestDisplay.textContent = best;
+
+
+// ===============================
+// GRID POSITION
+// ===============================
+
+function getPosition(row, col) {
+
+    return {
+        x: 24 + col * STEP_X + (row % 2) * 20,
+        y: 24 + row * STEP_Y
+    };
+
+}
+
+
+// ===============================
+// CREATE BUBBLES
+// ===============================
+
+function createGrid() {
+
+    grid = [];
+
+    for (let r = 0; r < ROWS; r++) {
+
+        grid[r] = [];
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (r < 7) {
+
+                grid[r][c] = {
+                    color: COLORS[
+                        Math.floor(Math.random() * COLORS.length)
+                    ]
+                };
+
+            } else {
+
+                grid[r][c] = null;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+// ===============================
+// RANDOM SHOOTER COLOR
+// ===============================
+
+function randomColor() {
+
+    return COLORS[
+        Math.floor(Math.random() * COLORS.length)
+    ];
+
+}
+
+
+// ===============================
+// DRAW BUBBLE
+// ===============================
+
+function drawBubble(x, y, color, radius = RADIUS) {
+
+    const gradient = ctx.createRadialGradient(
+        x - 6, y - 7, 2,
+        x, y, radius
+    );
+
+    gradient.addColorStop(0, "#ffffff");
+    gradient.addColorStop(0.2, color);
+    gradient.addColorStop(1, "#333333");
+
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(255,255,255,0.8)";
+    ctx.stroke();
+
+}
+
+
+// ===============================
+// DRAW GAME
+// ===============================
+
+function drawGame() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw background pattern
+    ctx.strokeStyle = "rgba(120,100,180,0.08)";
+    ctx.lineWidth = 1;
+
+    for (let x = 0; x < canvas.width; x += 40) {
+        for (let y = 0; y < canvas.height; y += 40) {
+            ctx.beginPath();
+            ctx.arc(x, y, 2, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+
+    // Draw bubbles
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            const bubble = grid[r][c];
+
+            if (bubble) {
+
+                const pos = getPosition(r, c);
+
+                drawBubble(pos.x, pos.y, bubble.color);
+
+            }
+
+        }
+
+    }
+
+    // Draw aiming line
+    if (!gameOver && !won && !movingBubble) {
+
+        const endX = SHOOTER_X + Math.cos(aimAngle) * 100;
+        const endY = SHOOTER_Y + Math.sin(aimAngle) * 100;
+
+        ctx.beginPath();
+        ctx.setLineDash([5, 6]);
+        ctx.moveTo(SHOOTER_X, SHOOTER_Y);
+        ctx.lineTo(endX, endY);
+        ctx.strokeStyle = "#777";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+    }
+
+    // Draw shooter
+    ctx.beginPath();
+    ctx.arc(SHOOTER_X, SHOOTER_Y, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "#764ba2";
+    ctx.fill();
+
+    // Draw current bubble
+    if (shooter) {
+        drawBubble(
+            SHOOTER_X,
+            SHOOTER_Y,
+            shooter,
+            16
+        );
+    }
+
+    // Draw moving bubble
+    if (movingBubble) {
+
+        drawBubble(
+            movingBubble.x,
+            movingBubble.y,
+            movingBubble.color,
+            16
+        );
+
+    }
+
+}
+
+
+// ===============================
+// FIND NEIGHBORS
+// ===============================
+
+function getNeighbors(r, c) {
+
+    const neighbors = [
+        [r, c - 1],
+        [r, c + 1]
+    ];
+
+    if (r % 2 === 0) {
+
+        neighbors.push(
+            [r - 1, c - 1],
+            [r - 1, c],
+            [r + 1, c - 1],
+            [r + 1, c]
+        );
+
+    } else {
+
+        neighbors.push(
+            [r - 1, c],
+            [r - 1, c + 1],
+            [r + 1, c],
+            [r + 1, c + 1]
+        );
+
+    }
+
+    return neighbors.filter(([row, col]) =>
+        row >= 0 &&
+        row < ROWS &&
+        col >= 0 &&
+        col < COLS
+    );
+
+}
+
+
+// ===============================
+// FIND MATCHING BUBBLES
+// ===============================
+
+function findMatches(startRow, startCol) {
+
+    const color = grid[startRow][startCol].color;
+
+    const visited = new Set();
+    const queue = [[startRow, startCol]];
+    const group = [];
+
+    while (queue.length > 0) {
+
+        const [r, c] = queue.shift();
+        const key = r + "," + c;
+
+        if (visited.has(key)) continue;
+
+        visited.add(key);
+
+        const bubble = grid[r][c];
+
+        if (!bubble || bubble.color !== color) continue;
+
+        group.push([r, c]);
+
+        for (const [nr, nc] of getNeighbors(r, c)) {
+
+            if (!visited.has(nr + "," + nc)) {
+                queue.push([nr, nc]);
+            }
+
+        }
+
+    }
+
+    return group;
+
+}
+
+
+// ===============================
+// REMOVE FLOATING BUBBLES
+// ===============================
+
+function removeFloatingBubbles() {
+
+    const connected = new Set();
+    const queue = [];
+
+    // Find all bubbles connected to the top
+    for (let c = 0; c < COLS; c++) {
+
+        if (grid[0][c]) {
+            queue.push([0, c]);
+        }
+
+    }
+
+    while (queue.length > 0) {
+
+        const [r, c] = queue.shift();
+        const key = r + "," + c;
+
+        if (connected.has(key)) continue;
+
+        connected.add(key);
+
+        for (const [nr, nc] of getNeighbors(r, c)) {
+
+            if (grid[nr][nc] &&
+                !connected.has(nr + "," + nc)) {
+
+                queue.push([nr, nc]);
+
+            }
+
+        }
+
+    }
+
+    let removed = 0;
+
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (
+                grid[r][c] &&
+                !connected.has(r + "," + c)
+            ) {
+
+                grid[r][c] = null;
+                removed++;
+
+            }
+
+        }
+
+    }
+
+    score += removed * 10;
+
+}
+
+
+// ===============================
+// CHECK WIN OR LOSS
+// ===============================
+
+function checkGameStatus() {
+
+    let remaining = 0;
+
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (grid[r][c]) remaining++;
+
+        }
+
+    }
+
+    if (remaining === 0) {
+
+        won = true;
+        gameOver = true;
+
+        message.textContent = "🎉 Amazing! You Won!";
+
+    }
+
+    // Check if bubbles reach the bottom
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (grid[r][c] && getPosition(r, c).y >= 510) {
+
+                gameOver = true;
+                message.textContent = "😢 Game Over! Try Again!";
+
+                return;
+
+            }
+
+        }
+
+    }
+
+    if (!gameOver && shots <= 0) {
+
+        gameOver = true;
+        message.textContent = "😢 No shots left! Game Over!";
+
+    }
+
+}
+
+
+// ===============================
+// SNAP BUBBLE TO GRID
+// ===============================
+
+function placeBubble(x, y, color) {
+
+    let bestPosition = null;
+    let minDistance = Infinity;
+
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (grid[r][c]) continue;
+
+            const pos = getPosition(r, c);
+
+            const distance = Math.hypot(
+                x - pos.x,
+                y - pos.y
+            );
+
+            if (distance < minDistance) {
+
+                minDistance = distance;
+
+                bestPosition = { r, c };
+
+            }
+
+        }
+
+    }
+
+    if (!bestPosition) {
+
+        gameOver = true;
+        message.textContent = "Game Over! No space left!";
+
+        return;
+
+    }
+
+    const { r, c } = bestPosition;
+
+    grid[r][c] = { color: color };
+
+    const matches = findMatches(r, c);
+
+    if (matches.length >= 3) {
+
+        for (const [mr, mc] of matches) {
+
+            grid[mr][mc] = null;
+
+        }
+
+        score += matches.length * 10;
+
+        removeFloatingBubbles();
+
+        message.textContent = "✨ Great Match!";
+
+    } else {
+
+        message.textContent = "Keep Matching!";
+
+    }
+
+    // Update best score
+    if (score > best) {
+
+        best = score;
+
+        localStorage.setItem("bubbleBest", best);
+
+        bestDisplay.textContent = best;
+
+    }
+
+    scoreDisplay.textContent = score;
+
+    checkGameStatus();
+
+}
+
+
+// ===============================
+// SHOOT BUBBLE
+// ===============================
+
+function shootBubble() {
+
+    if (gameOver || movingBubble) return;
+
+    shots--;
+
+    shotsDisplay.textContent = shots;
+
+    movingBubble = {
+
+        x: SHOOTER_X,
+        y: SHOOTER_Y - 28,
+
+        vx: Math.cos(aimAngle) * 8,
+        vy: Math.sin(aimAngle) * 8,
+
+        color: shooter
+
+    };
+
+    shooter = randomColor();
+
+    animate();
+
+}
+
+
+// ===============================
+// ANIMATE MOVEMENT
+// ===============================
+
+function animate() {
+
+    if (!movingBubble) return;
+
+    movingBubble.x += movingBubble.vx;
+    movingBubble.y += movingBubble.vy;
+
+    // Wall collision
+    if (movingBubble.x <= 16) {
+
+        movingBubble.x = 16;
+        movingBubble.vx *= -1;
+
+    }
+
+    if (movingBubble.x >= 424) {
+
+        movingBubble.x = 424;
+        movingBubble.vx *= -1;
+
+    }
+
+    // Check collision with top
+    if (movingBubble.y <= 20) {
+
+        finishShot();
+        return;
+
+    }
+
+    // Check collision with existing bubbles
+    for (let r = 0; r < ROWS; r++) {
+
+        for (let c = 0; c < COLS; c++) {
+
+            if (!grid[r][c]) continue;
+
+            const pos = getPosition(r, c);
+
+            const distance = Math.hypot(
+                movingBubble.x - pos.x,
+                movingBubble.y - pos.y
+            );
+
+            if (distance < RADIUS * 2 - 2) {
+
+                finishShot();
+                return;
+
+            }
+
+        }
+
+    }
+
+    drawGame();
+
+    if (movingBubble) {
+        requestAnimationFrame(animate);
+    }
+
+}
+
+
+// ===============================
+// FINISH SHOT
+// ===============================
+
+function finishShot() {
+
+    if (!movingBubble) return;
+
+    const bubble = movingBubble;
+
+    movingBubble = null;
+
+    placeBubble(
+        bubble.x,
+        bubble.y,
+        bubble.color
+    );
+
+    if (!gameOver) {
+        shotsDisplay.textContent = shots;
+    }
+
+    drawGame();
+
+}
+
+
+// ===============================
+// AIM WITH MOUSE OR TOUCH
+// ===============================
+
+function updateAim(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) *
+        canvas.width / rect.width;
+
+    const y = (event.clientY - rect.top) *
+        canvas.height / rect.height;
+
+    let angle = Math.atan2(
+        y - SHOOTER_Y,
+        x - SHOOTER_X
+    );
+
+    // Do not aim below the shooter
+    aimAngle = Math.max(
+        -Math.PI + 0.1,
+        Math.min(-0.1, angle)
+    );
+
+    drawGame();
+
+}
+
+
+// ===============================
+// CANVAS EVENTS
+// ===============================
+
+canvas.addEventListener("pointermove", updateAim);
+
+canvas.addEventListener("pointerdown", function(event) {
+
+    if (event.pointerType !== "touch") {
+        event.preventDefault();
+    }
+
+    updateAim(event);
+    shootBubble();
+
+});
+
+
+// ===============================
+// RESTART GAME
+// ===============================
+
+function startGame() {
+
+    score = 0;
+    shots = 30;
+
+    gameOver = false;
+    won = false;
+
+    movingBubble = null;
+
+    aimAngle = -Math.PI / 2;
+
+    createGrid();
+
+    shooter = randomColor();
+
+    scoreDisplay.textContent = score;
+    shotsDisplay.textContent = shots;
+    bestDisplay.textContent = best;
+
+    message.textContent = "Aim and shoot the bubbles!";
+
+    drawGame();
+
+}
+
+
+// ===============================
+// START GAME
+// ===============================
+
+startGame();
+
+</script>
+
+</body>
+</html>
